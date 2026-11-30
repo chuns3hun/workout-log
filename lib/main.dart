@@ -187,9 +187,28 @@ class WorkoutLogApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    const colorScheme = ColorScheme.light(
+      primary: Color(0xFF1976D2),
+      onPrimary: Colors.white,
+      primaryContainer: Color(0xFFE3F2FD),
+      onPrimaryContainer: Color(0xFF0D47A1),
+      tertiary: Color(0xFF2E7D32),
+      onTertiary: Colors.white,
+      surface: Colors.white,
+      onSurface: Color(0xFF1E293B),
+      surfaceContainerHighest: Color(0xFFF1F5F9),
+      onSurfaceVariant: Color(0xFF64748B),
+      outlineVariant: Color(0xFFCBD5E1),
+    );
+
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: WeeklyGoalScreen(),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: colorScheme,
+        scaffoldBackgroundColor: colorScheme.surface,
+      ),
+      home: const WeeklyGoalScreen(),
     );
   }
 }
@@ -357,8 +376,14 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
+        backgroundColor: colorScheme.primary,
+        foregroundColor: colorScheme.onPrimary,
+        centerTitle: true,
+        leading: const Icon(Icons.fitness_center),
         title: const Text('이번 주 목표'),
         actions: [
           IconButton(
@@ -374,7 +399,7 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _buildTotalRemaining(),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             for (final part in parts) _buildPartProgress(part),
             const Divider(height: 32),
             Row(
@@ -400,6 +425,19 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
                   ChoiceChip(
                     label: Text('${e.name} (${e.part})'),
                     selected: _selected == e,
+                    showCheckmark: false,
+                    selectedColor: colorScheme.primary,
+                    backgroundColor: colorScheme.surface,
+                    side: BorderSide(
+                      color: _selected == e
+                          ? colorScheme.primary
+                          : colorScheme.outlineVariant,
+                    ),
+                    labelStyle: TextStyle(
+                      color: _selected == e
+                          ? colorScheme.onPrimary
+                          : colorScheme.onSurface,
+                    ),
                     onSelected: (_) {
                       setState(() {
                         _selected = e;
@@ -419,7 +457,7 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
                 padding: const EdgeInsets.only(top: 4),
                 child: Text(
                   _exerciseError!,
-                  style: const TextStyle(color: Colors.red, fontSize: 12),
+                  style: TextStyle(color: colorScheme.error, fontSize: 12),
                 ),
               ),
             const SizedBox(height: 12),
@@ -451,7 +489,18 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            ElevatedButton(onPressed: _saveSet, child: const Text('기록')),
+            ElevatedButton(
+              onPressed: _saveSet,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: colorScheme.primary,
+                foregroundColor: colorScheme.onPrimary,
+                minimumSize: const Size.fromHeight(48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: const Text('기록'),
+            ),
           ],
         ),
       ),
@@ -459,21 +508,34 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
   }
 
   Widget _buildTotalRemaining() {
+    final colorScheme = Theme.of(context).colorScheme;
     final total = totalRemainingSets();
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16),
+      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
       decoration: BoxDecoration(
-        color: Colors.indigo.shade50,
+        color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Column(
         children: [
-          const Text('이번 주 남은 세트', style: TextStyle(color: Colors.black54)),
+          Text(
+            '이번 주 남은 세트',
+            style: TextStyle(color: colorScheme.onPrimaryContainer),
+          ),
           const SizedBox(height: 4),
           Text(
             total == 0 ? '이번 주 목표 모두 달성' : '$total세트',
-            style: const TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 32,
+              fontWeight: FontWeight.bold,
+              color: colorScheme.primary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            '5개 부위 합계',
+            style: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant),
           ),
         ],
       ),
@@ -481,12 +543,22 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
   }
 
   Widget _buildPartProgress(String part) {
+    final colorScheme = Theme.of(context).colorScheme;
     final goal = _goals[part] ?? 0;
     final done = doneSets(part);
     final left = remainingSets(part);
+    final achieved = left == 0;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 5),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: achieved
+            ? colorScheme.surfaceContainerHighest
+            : colorScheme.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -494,23 +566,36 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
             children: [
               Text(
                 part,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
+                  color: achieved
+                      ? colorScheme.onSurfaceVariant
+                      : colorScheme.onSurface,
                 ),
               ),
               const Spacer(),
-              Text(left == 0 ? '목표 달성' : '$left세트 남음'),
+              Text(
+                achieved ? '목표 달성' : '$left세트 남음',
+                style: TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: achieved ? colorScheme.tertiary : colorScheme.primary,
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           LinearProgressIndicator(
             value: goal == 0 ? 1.0 : (done >= goal ? 1.0 : done / goal),
+            color: achieved ? colorScheme.tertiary : colorScheme.primary,
+            backgroundColor: colorScheme.outlineVariant,
+            borderRadius: BorderRadius.circular(4),
+            minHeight: 8,
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 6),
           Text(
             '$done / $goal세트',
-            style: const TextStyle(fontSize: 12, color: Colors.grey),
+            style: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant),
           ),
         ],
       ),
