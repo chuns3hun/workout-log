@@ -46,7 +46,7 @@ class _NoticeScreenState extends State<NoticeScreen> {
   }
 
   Future<void> _loadNotice() async {
-    // 중복 클릭 방지 (AC4)
+    // 중복 클릭 방지 (AC5)
     if (_state == NoticeState.loading) return;
 
     setState(() {
@@ -57,11 +57,13 @@ class _NoticeScreenState extends State<NoticeScreen> {
 
     try {
       final result = await fetchNoticeMock();
+      if (!mounted) return;
       setState(() {
         _state = NoticeState.success;
         _noticeMessage = result;
       });
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _state = NoticeState.failure;
         _errorMessage = e.toString().replaceAll("Exception: ", "");
