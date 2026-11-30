@@ -147,7 +147,7 @@ F2 검사 사례를 키워드 없이 요청했을 때와 "Given/When/Then", "경
 | 커밋 | 내용 |
 | --- | --- |
 | [5f3ec72](https://github.com/chuns3hun/workout-log/commit/5f3ec72) | AGENTS.md로 정책 이동, verify-request 스킬과 항상 실행 규칙 |
-| 이 기록과 함께 올리는 커밋 | check-my-feature 스킬, verify-request 근거 규칙 보강, 13주차 기록과 캡처 |
+| [c61144e](https://github.com/chuns3hun/workout-log/commit/c61144e) | check-my-feature 스킬, verify-request 근거 규칙 보강, 13주차 기록과 캡처 |
 
 ## 7. 남은 일
 
