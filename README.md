@@ -1,7 +1,5 @@
 # week05_state_lab
 
-A new Flutter project.
-
 5주차 Flutter 상태 기능과 작업 컨텍스트 문서화 보고서
 
 ## 1. 상태 기능과 정적 분석
@@ -52,6 +50,15 @@ A new Flutter project.
 
 `evidence/01_initial.png`는 AC1, `02_changed.png`는 AC2, `03_restored.png`는 AC3을 확인합니다. flutter analyze의 No issues found는 `lib/main.dart`에 분석 오류가 없다는 것만 확인합니다. AC4는 코드의 getter와 `STATE_CONTRACT.md`로 확인합니다.
 
+AC5는 `CONTEXT_MAP.md`와 `CONTEXT_PACKET.md`에 적은 이름(`HomeScreen`, `_HomeScreenState`, `goals`, `isDone`, `_toggleGoal`)과 제약이 `lib/main.dart`와 같은지로 확인합니다. AC6은 `PROMPT_COMPARISON.md`에서 두 응답을 같은 기준 다섯 개로 비교했고, 실행하지 않은 동작과 analyze는 미확인으로 따로 적었습니다. AC7은 상태 기능, 문서 다섯 개, 화면 세 장, analyze 결과가 모두 같은 StudyGoal 완료·취소 기능을 가리키는지로 확인합니다.
+
 **4. 다음 수정에 무엇을 다시 읽어야 하는가**
 
 상태 로직을 고칠 때는 `STATE_CONTRACT.md`와 `lib/main.dart`의 `_HomeScreenState`를, 화면을 고칠 때는 `lib/main.dart`의 `build` 메서드를 다시 읽습니다 (`CONTEXT_MAP.md` 기준).
+
+## 6. 제출 후 보완 (2026-11-30)
+
+- README 맨 위의 기본 문구를 지우고, 제출 설명 3번에 AC5~AC7을 어떻게 확인하는지 추가했습니다.
+- `test/widget_test.dart`가 프로젝트 생성 때 들어 있던 카운터 테스트 그대로라 `flutter test`가 실패했습니다. AC1~AC3을 확인하는 테스트로 바꿨습니다.
+- 캡처 폴더에 같이 올라간 Windows 시스템 파일(`evidence/desktop.ini`)을 저장소에서 뺐습니다.
+- 제출 commit은 `8fc46cd`(최초), 화면 교체까지 반영한 마지막 제출 상태는 `22ccef8`입니다.

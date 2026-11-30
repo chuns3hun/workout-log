@@ -1,30 +1,35 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:week05_state_lab/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('AC1 첫 화면은 완료 1 / 남은 2로 시작한다', (tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('완료 1 / 남은 2'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('AC2 항목을 한 번 누르면 상태와 개수가 같이 바뀐다', (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.text('Flutter 위젯 복습'));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('완료 2 / 남은 1'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsNWidgets(2));
+  });
+
+  testWidgets('AC3 같은 항목을 다시 누르면 처음 값으로 돌아온다', (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.text('Flutter 위젯 복습'));
+    await tester.pump();
+    await tester.tap(find.text('Flutter 위젯 복습'));
+    await tester.pump();
+
+    expect(find.text('완료 1 / 남은 2'), findsOneWidget);
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
   });
 }
