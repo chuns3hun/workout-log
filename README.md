@@ -27,6 +27,7 @@
 - 10주차 제출본: [PRD](week10/PRD.md), [첫 화면 구상과 확인 기록](week10/first-screen.md) / 제출 시점 전체: [week10 태그](https://github.com/chuns3hun/workout-log/tree/week10)
 - [11주차 확인 기록](week11/check.md)
 - [12주차 개발 기록](week12/check.md)
+- [13주차 검사 워크플로](week13/check.md)
 - [구현 현황](IMPLEMENTATION.md) · 작업 정책 [AGENTS.md](AGENTS.md) · 스킬 [prd-check](.agents/skills/prd-check/SKILL.md), [check-my-feature](.agents/skills/check-my-feature/SKILL.md)
 - 7주차 제안서: [week07_app_proposal](https://github.com/chuns3hun/week07_app_proposal)
 
@@ -136,3 +137,26 @@ flutter run -d chrome --web-port=5000
 **다음 주 할 일**
 - 안드로이드에서 F6 확인
 - 한 주 동안 실제로 기록 쌓기 (15주차 시연용)
+
+### 13주차
+
+**한 일**
+- `GEMINI.md`를 `AGENTS.md`로 옮기고, 요청마다 끝나기 전에 검수하게 하는 규칙을 넣음
+- 스킬 두 개 추가: 요청 검수 `verify-request`, 기능 검사 `check-my-feature`
+- F2 세트 기록을 사례 두 개(정상 입력, 횟수 0)로 검사. 기존 테스트와 Chrome 직접 실행을 같이 씀
+- 규칙·스킬을 끈 상태와 켠 상태로 같은 요청을 보내 비교, 매직 키워드를 넣은 요청과 안 넣은 요청 비교
+
+**확인 결과**
+- 두 사례 모두 통과 ([week13/check.md](week13/check.md))
+- 기존 AC2·AC4 테스트는 기대 결과의 일부만 확인함. 기록 후 횟수 칸만 비우는 동작은 테스트가 없음
+
+**배운 것**
+- 테스트가 통과해도 그 테스트가 무엇을 보는지는 따로 봐야 한다. AC2는 시작 상태도 다르고 네 가지 결과 중 하나만 본다
+- 검수 스킬을 켜도 AI가 문장 일부를 빼고 "완료"라고 했다. 근거 칸에 파일 이름만 쓰게 두면 안 되고, 바꾼 문장을 그대로 인용하게 해야 한다
+- 규칙 폴더 이름만 바꿔서는 안티그래비티에 반영이 안 되고 다시 켜야 한다
+- 편집기 탭에 남은 예전 내용을 저장하면 `git restore`한 게 무효가 된다
+- 기법 이름(경계값 분석)만이 아니라 무엇을 판단할지까지 적어야 결과가 구체적이다
+
+**다음 주 할 일**
+- 횟수 칸 동작 위젯 테스트 추가
+- 한 주 실제 기록 정리, 기말 발표 자료와 시연 준비
