@@ -27,7 +27,7 @@
 - 10주차 제출본: [PRD](week10/PRD.md), [첫 화면 구상과 확인 기록](week10/first-screen.md) / 제출 시점 전체: [week10 태그](https://github.com/chuns3hun/workout-log/tree/week10)
 - [11주차 확인 기록](week11/check.md)
 - [12주차 개발 기록](week12/check.md)
-- [구현 현황](IMPLEMENTATION.md) · 작업 정책 [GEMINI.md](GEMINI.md) · 스킬 [prd-check](.agents/skills/prd-check/SKILL.md)
+- [구현 현황](IMPLEMENTATION.md) · 작업 정책 [AGENTS.md](AGENTS.md) · 스킬 [prd-check](.agents/skills/prd-check/SKILL.md), [check-my-feature](.agents/skills/check-my-feature/SKILL.md)
 - 7주차 제안서: [week07_app_proposal](https://github.com/chuns3hun/week07_app_proposal)
 
 ## 진행 상황
