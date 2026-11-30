@@ -28,5 +28,12 @@ Flutter를 활용하여 주차별 학습 목표를 등록하고 완료 상태를
 
 ## 🔗 제출 정보
 - **GitHub Repository**: https://github.com/chuns3hun/week03_goal_lab
-- **Commit ID**: `eb5673a` (또는 `d569671`)
+- **Commit ID**: `d569671` (기능 구현과 AC 증거 화면)
+- **요구사항 문서 commit**: `eb5673a` (FEATURE_CONTEXT.md 작성)
 - **Commit Message**: `feat: complete study goal acceptance criteria`
+
+---
+
+## 제출 후 보완 (2026-11-30)
+- 제출 정보의 commit을 하나로 정리했습니다. 기능과 증거 화면은 `d569671`, 요구사항 문서는 `eb5673a`입니다.
+- `test/widget_test.dart`가 프로젝트를 만들 때 들어 있던 카운터 테스트 그대로라 `flutter test`가 실패했습니다. AC1~AC3을 확인하는 테스트로 바꿨습니다.
