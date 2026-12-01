@@ -1,7 +1,7 @@
 # 12주차 개발 기록
 
 - 저장소: https://github.com/chuns3hun/workout-log
-- 기준 문서: [docs/PRD.md](../docs/PRD.md), [IMPLEMENTATION.md](../IMPLEMENTATION.md)
+- 기준 문서: [docs/PRD.md](../../docs/PRD.md), [IMPLEMENTATION.md](../../IMPLEMENTATION.md)
 - 이번에 구현한 요구사항: F6 기기 저장
 
 ## 1. 중간발표 의견과 PRD 반영
@@ -59,8 +59,8 @@
 
 | 종류 | 경로 | 내용 |
 | --- | --- | --- |
-| 정책 | [GEMINI.md](../GEMINI.md) | 작업 전에 PRD와 구현 현황 읽기, 요구사항 하나만 고치기, 새 패키지는 이유부터 설명하기, 제출이 끝난 week 폴더 수정 금지, 미실행 검사를 통과로 쓰지 않기 |
-| 스킬 | [.agents/skills/prd-check/SKILL.md](../.agents/skills/prd-check/SKILL.md) | 요구사항 하나를 PRD와 대조하고 테스트와 직접 확인 결과로 IMPLEMENTATION.md를 갱신하는 절차 |
+| 정책 | [GEMINI.md](https://github.com/chuns3hun/workout-log/blob/week12/GEMINI.md) | 작업 전에 PRD와 구현 현황 읽기, 요구사항 하나만 고치기, 새 패키지는 이유부터 설명하기, 제출이 끝난 week 폴더 수정 금지, 미실행 검사를 통과로 쓰지 않기 |
+| 스킬 | [.agents/skills/prd-check/SKILL.md](../../.agents/skills/prd-check/SKILL.md) | 요구사항 하나를 PRD와 대조하고 테스트와 직접 확인 결과로 IMPLEMENTATION.md를 갱신하는 절차 |
 
 수업 예시를 그대로 쓰지 않고 이 앱에 맞게 바꿨다. PRD가 `docs/` 안에 있는 것, 요구사항 ID가 F1~F6인 것, 화면 확인은 내가 직접 하고 결과를 알려 주는 것을 넣었다.
 
@@ -78,7 +78,7 @@
 
 ## 4. 구현 현황 문서
 
-[IMPLEMENTATION.md](../IMPLEMENTATION.md)에 요구사항 ID별로 상태, 관련 코드, 확인 근거, 남은 일을 적었다. 지금 상태는 F1~F6 모두 확인 완료다. F6은 Chrome에서만 확인했고 안드로이드는 남은 일로 적었다.
+[IMPLEMENTATION.md](../../IMPLEMENTATION.md)에 요구사항 ID별로 상태, 관련 코드, 확인 근거, 남은 일을 적었다. 지금 상태는 F1~F6 모두 확인 완료다. F6은 Chrome에서만 확인했고 안드로이드는 남은 일로 적었다.
 
 ## 5. 커밋
 

@@ -1,5 +1,7 @@
 # Workout Log
 
+**2023136093 천세훈** · 앱프로그래밍기초(2026년 2학기) 개인 저장소
+
 순서가 바뀌어도, 이번 주에 남은 세트가 한눈에 보인다
 
 앱프로그래밍기초 개인 앱 프로젝트 (Flutter)
@@ -19,17 +21,28 @@
 - 종목 추가
 - 기기 저장 (앱을 껐다 켜도 기록 유지)
 
+## 주차별 과제
+
+과제는 모두 [과제/](과제/) 폴더에 주차별로 있습니다. 2주차부터 7주차까지는 주차마다 따로 만들었던 저장소를 커밋 기록째로 이 폴더에 합쳤습니다(원래 저장소도 그대로 남겨 두었습니다).
+
+| 주차 | 과제 | 폴더 |
+|---|---|---|
+| 2주차 | 첫 Flutter 실행 증거 묶음 | [과제/02주차](과제/02주차/) |
+| 3주차 | 작은 기능 요구사항 컨텍스트 | [과제/03주차](과제/03주차/) |
+| 4주차 | 위젯을 조합한 모바일 화면 | [과제/04주차](과제/04주차/) |
+| 5주차 | 상태 기능과 작업 컨텍스트 | [과제/05주차](과제/05주차/) |
+| 6주차 | 비동기 공지 앱 | [과제/06주차](과제/06주차/) |
+| 7주차 | 개인 앱 아이디어와 중간평가 준비 | [과제/07주차](과제/07주차/) |
+| 9주차 | 주제 확인 결과와 10주차 구현 준비 | [과제/09주차](과제/09주차/) |
+| 10주차 | PRD와 개인 앱 첫 화면 | [과제/10주차](과제/10주차/) · [week10 태그](https://github.com/chuns3hun/workout-log/tree/week10) |
+| 11주차 | 구현과 확인 기록, 중간발표 준비 | [과제/11주차](과제/11주차/check.md) |
+| 12주차 | 중간발표 의견 반영과 구현 현황 | [과제/12주차](과제/12주차/check.md) |
+| 13주차 | 교재 16.2·16.3절 읽기와 적용 | [과제/13주차](과제/13주차/check.md) |
+
 ## 문서
 
-- [9주차 주제 정리](week09/topic.md)
-- [9주차 분석 기록](week09/analysis.md)
-- [PRD (최신)](docs/PRD.md)
-- 10주차 제출본: [PRD](week10/PRD.md), [첫 화면 구상과 확인 기록](week10/first-screen.md) / 제출 시점 전체: [week10 태그](https://github.com/chuns3hun/workout-log/tree/week10)
-- [11주차 확인 기록](week11/check.md)
-- [12주차 개발 기록](week12/check.md)
-- [13주차 검사 워크플로](week13/check.md)
-- [구현 현황](IMPLEMENTATION.md) · 작업 정책 [AGENTS.md](AGENTS.md) · 스킬 [prd-check](.agents/skills/prd-check/SKILL.md), [check-my-feature](.agents/skills/check-my-feature/SKILL.md)
-- 7주차 제안서: [week07_app_proposal](https://github.com/chuns3hun/week07_app_proposal)
+- [PRD (최신)](docs/PRD.md) · [구현 현황](IMPLEMENTATION.md)
+- 작업 정책 [AGENTS.md](AGENTS.md) · 스킬 [prd-check](.agents/skills/prd-check/SKILL.md), [check-my-feature](.agents/skills/check-my-feature/SKILL.md), [verify-request](.agents/skills/verify-request/SKILL.md)
 
 ## 진행 상황
 
@@ -100,11 +113,11 @@ flutter run -d chrome --web-port=5000
 - F5 목표 설정, F3 종목 추가를 안티그래비티로 구현. 둘 다 계획만 먼저 받고, 빠진 부분(뒤로 가기, 이름 공백 처리)을 덧붙여 승인함
 - F4 직전 기록 구현, 첫 화면에 이번 주 남은 세트 합계 추가
 - PRD와 결과를 대조해서 AC3 테스트 추가, AC5는 생길 수 없는 상태라 범위에서 뺌
-- 10주차 제출본을 `week10/` 폴더와 태그로 분리
+- 10주차 제출본을 `week10/` 폴더와 태그로 분리 (지금은 `과제/10주차/`)
 
 **확인 결과**
 - `flutter analyze` 문제 없음, `flutter test` 15개 통과
-- F5는 에뮬레이터, F3·F4·합계는 Chrome에서 직접 확인 ([week11/check.md](week11/check.md))
+- F5는 에뮬레이터, F3·F4·합계는 Chrome에서 직접 확인 ([과제/11주차/check.md](과제/11주차/check.md))
 
 **배운 것**
 - AI 완료 보고를 그대로 믿으면 안 된다. 테스트가 확인한다고 한 범위가 실제 코드와 달랐다
@@ -125,7 +138,7 @@ flutter run -d chrome --web-port=5000
 
 **확인 결과**
 - `flutter analyze` 문제 없음, `flutter test` 20개 통과
-- Chrome에서 기록·종목·목표를 바꾸고 새로고침, 껐다 켜기까지 확인. 안드로이드는 아직 확인 못 함 ([week12/check.md](week12/check.md))
+- Chrome에서 기록·종목·목표를 바꾸고 새로고침, 껐다 켜기까지 확인. 안드로이드는 아직 확인 못 함 ([과제/12주차/check.md](과제/12주차/check.md))
 
 **배운 것**
 - 처음 실행할 때 넣던 예시 기록을 그대로 두고 저장을 붙이면 가짜 기록이 실제 기록에 섞인다. 예시 기록은 테스트 준비에만 쓰게 바꿨다
@@ -147,7 +160,7 @@ flutter run -d chrome --web-port=5000
 - 규칙·스킬을 끈 상태와 켠 상태로 같은 요청을 보내 비교, 매직 키워드를 넣은 요청과 안 넣은 요청 비교
 
 **확인 결과**
-- 두 사례 모두 통과 ([week13/check.md](week13/check.md))
+- 두 사례 모두 통과 ([과제/13주차/check.md](과제/13주차/check.md))
 - 기존 AC2·AC4 테스트는 기대 결과의 일부만 확인함. 기록 후 횟수 칸만 비우는 동작은 테스트가 없음
 
 **배운 것**

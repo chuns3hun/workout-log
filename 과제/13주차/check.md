@@ -105,10 +105,10 @@ flutter run -d chrome --web-port=5001
 
 | 종류 | 경로 | 하는 일 |
 | --- | --- | --- |
-| 정책 | [AGENTS.md](../AGENTS.md) | 요청마다 끝나기 전에 검수 스킬을 돌리게 함. 직접 실행은 5001 포트 |
-| 스킬 | [.agents/skills/check-my-feature/SKILL.md](../.agents/skills/check-my-feature/SKILL.md) | 기능, Given/When/Then을 받아 PRD 확인 → 방법 선택 → 실행 → 비교 → 기록. 테스트가 확인하지 않는 값은 직접 실행으로 넘김 |
-| 스킬 | [.agents/skills/verify-request/SKILL.md](../.agents/skills/verify-request/SKILL.md) | 요청을 항목으로 나눠 빠진 것이 없는지 근거와 함께 검수 |
-| 스킬 | [.agents/skills/prd-check/SKILL.md](../.agents/skills/prd-check/SKILL.md) | 요구사항 하나를 PRD와 대조하고 구현 현황 갱신 (12주차) |
+| 정책 | [AGENTS.md](../../AGENTS.md) | 요청마다 끝나기 전에 검수 스킬을 돌리게 함. 직접 실행은 5001 포트 |
+| 스킬 | [.agents/skills/check-my-feature/SKILL.md](../../.agents/skills/check-my-feature/SKILL.md) | 기능, Given/When/Then을 받아 PRD 확인 → 방법 선택 → 실행 → 비교 → 기록. 테스트가 확인하지 않는 값은 직접 실행으로 넘김 |
+| 스킬 | [.agents/skills/verify-request/SKILL.md](../../.agents/skills/verify-request/SKILL.md) | 요청을 항목으로 나눠 빠진 것이 없는지 근거와 함께 검수 |
+| 스킬 | [.agents/skills/prd-check/SKILL.md](../../.agents/skills/prd-check/SKILL.md) | 요구사항 하나를 PRD와 대조하고 구현 현황 갱신 (12주차) |
 
 다시 실행하는 방법: 안티그래비티 새 대화에서 `/check-my-feature`를 쓰고 기능, Given, When, Then만 바꿔 넣는다. 사례 2는 이 방법으로 실행했다. 스킬이 테스트로 확인한 항목은 통과로, 화면을 보지 않은 항목은 미실행으로 나눠 적었고, 내가 직접 확인한 뒤 판정을 채웠다.
 

@@ -12,7 +12,7 @@
 | 요구 ID | 내용 | 상태 | 관련 코드 | 확인 근거 | 남은 일 |
 | --- | --- | --- | --- | --- | --- |
 | F1 | 부위별 남은 세트, 이번 주 합계 | 확인 완료 | `lib/main.dart` `remainingSets`, `totalRemainingSets`, `startOfWeek` | AC1·AC6·AC10 위젯 테스트, AC3 단위 테스트 통과. AC10은 11/18 Chrome에서 31 → 30세트 확인 | 없음 |
-| F2 | 세트 기록(무게·횟수) | 확인 완료 | `lib/main.dart` 세트 기록 칸 | AC2·AC4 위젯 테스트 통과, 10주차 직접 실행 확인([week10/first-screen.md](week10/first-screen.md)). 11/30 Chrome(5001)에서 빈 상태 정상 입력과 횟수 0 경계값 사례를 직접 확인([week13/check.md](week13/check.md)) | 기록 후 횟수 칸만 비우는 동작은 테스트 없음(직접 실행으로만 확인) |
+| F2 | 세트 기록(무게·횟수) | 확인 완료 | `lib/main.dart` 세트 기록 칸 | AC2·AC4 위젯 테스트 통과, 10주차 직접 실행 확인([과제/10주차/first-screen.md](과제/10주차/first-screen.md)). 11/30 Chrome(5001)에서 빈 상태 정상 입력과 횟수 0 경계값 사례를 직접 확인([과제/13주차/check.md](과제/13주차/check.md)) | 기록 후 횟수 칸만 비우는 동작은 테스트 없음(직접 실행으로만 확인) |
 | F3 | 종목 추가 | 확인 완료 | `lib/main.dart` `AddExerciseScreen` | F3-1~3 위젯 테스트 통과, 11/18 Chrome 직접 확인 | "벤치프레스"와 "벤치 프레스"는 다른 종목으로 들어감. 써 보며 판단 |
 | F4 | 직전 기록 표시 | 확인 완료 | `lib/main.dart` 직전 기록 문구 | AC7~AC9 위젯 테스트 통과, 11/18 Chrome 직접 확인 | 없음 |
 | F5 | 주간 목표 설정 | 확인 완료 | `lib/main.dart` `GoalSettingScreen` | F5-1~3 위젯 테스트 통과, 11/16 에뮬레이터 직접 확인 | 없음 |
@@ -32,7 +32,7 @@ AC5(목표가 하나도 없을 때 안내)는 지금 구조에서 생길 수 없
 | 직접 실행 (F3·F4·합계) | 기대와 같음 | 2026-11-18, Chrome |
 | 직접 실행 (F5) | 기대와 같음 | 2026-11-16, Android 에뮬레이터 |
 
-자세한 입력과 결과는 [week11/check.md](week11/check.md)(F1~F5), [week12/check.md](week12/check.md)(F6), [week13/check.md](week13/check.md)(F2 검사 워크플로)에 있다.
+자세한 입력과 결과는 [과제/11주차/check.md](과제/11주차/check.md)(F1~F5), [과제/12주차/check.md](과제/12주차/check.md)(F6), [과제/13주차/check.md](과제/13주차/check.md)(F2 검사 워크플로)에 있다.
 
 ## 문제
 
