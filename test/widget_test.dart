@@ -72,6 +72,21 @@ void main() {
     }
   });
 
+  testWidgets('F2 기록하면 횟수 칸만 비워지고 무게는 남음', (tester) async {
+    await tester.pumpWidget(const WorkoutLogApp());
+
+    await recordSet(tester, exercise: '덤벨 프레스 (가슴)', weight: '24', reps: '10');
+
+    final weightField = tester.widget<TextField>(
+      find.widgetWithText(TextField, '무게 (kg)'),
+    );
+    final repsField = tester.widget<TextField>(
+      find.widgetWithText(TextField, '횟수'),
+    );
+    expect(weightField.controller!.text, '24');
+    expect(repsField.controller!.text, isEmpty);
+  });
+
   testWidgets('AC7 기록이 있는 종목을 고르면 직전 기록이 보임', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
 
