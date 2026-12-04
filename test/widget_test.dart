@@ -454,4 +454,23 @@ void main() {
     expect(find.text('0 / 12세트'), findsNWidgets(2));
     expect(find.text('벤치프레스 (가슴)'), findsOneWidget);
   });
+
+  testWidgets('AC11 세트를 기록하면 기록 버튼 위에 부위와 남은 세트 또는 목표 달성이 표시되고 연속 기록이 가능함', (
+    tester,
+  ) async {
+    // 준비: sampleRecords() 기준 가슴 8/12(4남음), 하체 10/9(목표 달성)
+    await tester.pumpWidget(const WorkoutLogApp());
+
+    // 실행 1: 가슴 종목 기록 -> 3세트 남음 안내
+    await recordSet(tester, exercise: '덤벨 프레스 (가슴)', weight: '24', reps: '10');
+
+    // 검증 1
+    expect(find.text('가슴 1세트 기록 · 3세트 남음'), findsOneWidget);
+
+    // 실행 2: 대기 없이 바로 하체 종목 연속 기록 -> 버튼이 가려지지 않고 목표 달성 안내로 갱신
+    await recordSet(tester, exercise: '스쿼트 (하체)', weight: '80', reps: '8');
+
+    // 검증 2
+    expect(find.text('하체 1세트 기록 · 목표 달성'), findsOneWidget);
+  });
 }

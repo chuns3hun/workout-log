@@ -231,6 +231,7 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
   String? _exerciseError;
   String? _weightError;
   String? _repsError;
+  String? _recordMessage;
 
   @override
   void initState() {
@@ -303,21 +304,21 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
   void _saveSet() {
     final weight = double.tryParse(_weightController.text.trim());
     final reps = int.tryParse(_repsController.text.trim());
+    final exerciseError = _selected == null ? '종목을 골라 주세요' : null;
+    final weightError = (weight == null || weight < 0 || weight > 500)
+        ? '무게를 올바르게 입력하세요'
+        : null;
+    final repsError = (reps == null || reps < 1 || reps > 100)
+        ? '횟수를 올바르게 입력하세요'
+        : null;
+    final hasError =
+        exerciseError != null || weightError != null || repsError != null;
 
     setState(() {
-      _exerciseError = _selected == null ? '종목을 골라 주세요' : null;
-      _weightError = (weight == null || weight < 0 || weight > 500)
-          ? '무게를 올바르게 입력하세요'
-          : null;
-      _repsError = (reps == null || reps < 1 || reps > 100)
-          ? '횟수를 올바르게 입력하세요'
-          : null;
-
-      if (_exerciseError != null ||
-          _weightError != null ||
-          _repsError != null) {
-        return;
-      }
+      _exerciseError = exerciseError;
+      _weightError = weightError;
+      _repsError = repsError;
+      if (hasError) return;
 
       _records.add(
         SetRecord(
@@ -329,7 +330,14 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
       );
       // 다음 세트도 같은 무게로 하는 경우가 많아서 무게는 남겨 둔다.
       _repsController.clear();
+      final part = _selected!.part;
+      final left = remainingSets(part);
+      final statusText = left == 0 ? '목표 달성' : '$left세트 남음';
+      _recordMessage = '$part 1세트 기록 · $statusText';
     });
+
+    if (hasError) return;
+
     WorkoutStorage.saveRecords(_records);
   }
 
@@ -394,63 +402,47 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _buildTotalRemaining(),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             for (final part in parts) _buildPartProgress(part),
-            const Divider(height: 32),
+            const Divider(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 const Text(
                   '세트 기록',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                 ),
                 TextButton.icon(
                   onPressed: _openAddExercise,
-                  icon: const Icon(Icons.add),
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  icon: const Icon(Icons.add, size: 18),
                   label: const Text('종목 추가'),
                 ),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Wrap(
-              spacing: 8,
-              runSpacing: 8,
+              spacing: 6,
+              runSpacing: 6,
               children: [
-                for (final e in _exercises)
-                  ChoiceChip(
-                    label: Text('${e.name} (${e.part})'),
-                    selected: _selected == e,
-                    showCheckmark: false,
-                    selectedColor: colorScheme.primary,
-                    backgroundColor: colorScheme.surface,
-                    side: BorderSide(
-                      color: _selected == e
-                          ? colorScheme.primary
-                          : colorScheme.outlineVariant,
-                    ),
-                    labelStyle: TextStyle(
-                      color: _selected == e
-                          ? colorScheme.onPrimary
-                          : colorScheme.onSurface,
-                    ),
-                    onSelected: (_) {
-                      setState(() {
-                        _selected = e;
-                        _exerciseError = null;
-                      });
-                    },
-                  ),
+                for (final e in _exercises) _buildExerciseChip(e, colorScheme),
               ],
             ),
             if (_selected != null)
               Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(lastRecordText()),
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  lastRecordText(),
+                  style: const TextStyle(fontSize: 13),
+                ),
               ),
             if (_exerciseError != null)
               Padding(
@@ -460,41 +452,48 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
                   style: TextStyle(color: colorScheme.error, fontSize: 12),
                 ),
               ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
             Row(
               children: [
-                Expanded(
-                  child: TextField(
-                    controller: _weightController,
-                    keyboardType: const TextInputType.numberWithOptions(
-                      decimal: true,
-                    ),
-                    decoration: InputDecoration(
-                      labelText: '무게 (kg)',
-                      errorText: _weightError,
-                    ),
+                _buildSetInputField(
+                  controller: _weightController,
+                  label: '무게 (kg)',
+                  errorText: _weightError,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: TextField(
-                    controller: _repsController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: '횟수',
-                      errorText: _repsError,
-                    ),
-                  ),
+                const SizedBox(width: 10),
+                _buildSetInputField(
+                  controller: _repsController,
+                  label: '횟수',
+                  errorText: _repsError,
+                  keyboardType: TextInputType.number,
                 ),
               ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 8),
+            if (_recordMessage != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(
+                  _recordMessage!,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.primary,
+                  ),
+                ),
+              ),
             ElevatedButton(
               onPressed: _saveSet,
               style: ElevatedButton.styleFrom(
                 backgroundColor: colorScheme.primary,
                 foregroundColor: colorScheme.onPrimary,
-                minimumSize: const Size.fromHeight(48),
+                minimumSize: const Size.fromHeight(44),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
@@ -507,12 +506,66 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
     );
   }
 
+  TextStyle _captionStyle(ColorScheme colorScheme) {
+    return TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant);
+  }
+
+  Widget _buildExerciseChip(Exercise exercise, ColorScheme colorScheme) {
+    final isSelected = _selected == exercise;
+
+    return ChoiceChip(
+      label: Text('${exercise.name} (${exercise.part})'),
+      selected: isSelected,
+      showCheckmark: false,
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      visualDensity: VisualDensity.compact,
+      selectedColor: colorScheme.primary,
+      backgroundColor: colorScheme.surface,
+      side: BorderSide(
+        color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
+      ),
+      labelStyle: TextStyle(
+        fontSize: 13,
+        color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
+      ),
+      onSelected: (_) {
+        setState(() {
+          _selected = exercise;
+          _exerciseError = null;
+        });
+      },
+    );
+  }
+
+  Widget _buildSetInputField({
+    required TextEditingController controller,
+    required String label,
+    required String? errorText,
+    required TextInputType keyboardType,
+  }) {
+    return Expanded(
+      child: TextField(
+        controller: controller,
+        keyboardType: keyboardType,
+        decoration: InputDecoration(
+          labelText: label,
+          errorText: errorText,
+          isDense: true,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 12,
+            vertical: 10,
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildTotalRemaining() {
     final colorScheme = Theme.of(context).colorScheme;
     final total = totalRemainingSets();
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
       decoration: BoxDecoration(
         color: colorScheme.primaryContainer,
         borderRadius: BorderRadius.circular(12),
@@ -521,22 +574,23 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
         children: [
           Text(
             '이번 주 남은 세트',
-            style: TextStyle(color: colorScheme.onPrimaryContainer),
+            style: TextStyle(
+              fontSize: 13,
+              color: colorScheme.onPrimaryContainer,
+            ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             total == 0 ? '이번 주 목표 모두 달성' : '$total세트',
             style: TextStyle(
-              fontSize: 32,
+              fontSize: 48,
+              height: 1.1,
               fontWeight: FontWeight.bold,
               color: colorScheme.primary,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            '5개 부위 합계',
-            style: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant),
-          ),
+          const SizedBox(height: 2),
+          Text('5개 부위 합계', style: _captionStyle(colorScheme)),
         ],
       ),
     );
@@ -550,52 +604,54 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
     final achieved = left == 0;
 
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5),
-      padding: const EdgeInsets.all(14),
+      margin: const EdgeInsets.symmetric(vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: achieved
             ? colorScheme.surfaceContainerHighest
             : colorScheme.surface,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(10),
         border: Border.all(color: colorScheme.outlineVariant),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
-          Row(
-            children: [
-              Text(
-                part,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: achieved
-                      ? colorScheme.onSurfaceVariant
-                      : colorScheme.onSurface,
-                ),
+          SizedBox(
+            width: 36,
+            child: Text(
+              part,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.bold,
+                color: achieved
+                    ? colorScheme.onSurfaceVariant
+                    : colorScheme.onSurface,
               ),
-              const Spacer(),
-              Text(
-                achieved ? '목표 달성' : '$left세트 남음',
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: achieved ? colorScheme.tertiary : colorScheme.primary,
-                ),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: LinearProgressIndicator(
+              value: goal == 0 ? 1.0 : (done >= goal ? 1.0 : done / goal),
+              color: achieved ? colorScheme.tertiary : colorScheme.primary,
+              backgroundColor: colorScheme.outlineVariant,
+              borderRadius: BorderRadius.circular(4),
+              minHeight: 6,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Text('$done / $goal세트', style: _captionStyle(colorScheme)),
+          const SizedBox(width: 8),
+          SizedBox(
+            width: 68,
+            child: Text(
+              achieved ? '목표 달성' : '$left세트 남음',
+              textAlign: TextAlign.right,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: achieved ? colorScheme.tertiary : colorScheme.primary,
               ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(
-            value: goal == 0 ? 1.0 : (done >= goal ? 1.0 : done / goal),
-            color: achieved ? colorScheme.tertiary : colorScheme.primary,
-            backgroundColor: colorScheme.outlineVariant,
-            borderRadius: BorderRadius.circular(4),
-            minHeight: 8,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            '$done / $goal세트',
-            style: TextStyle(fontSize: 12, color: colorScheme.onSurfaceVariant),
+            ),
           ),
         ],
       ),
