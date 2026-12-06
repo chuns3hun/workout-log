@@ -42,6 +42,7 @@
 ## 문서
 
 - [PRD (최신)](docs/PRD.md) · [구현 현황](IMPLEMENTATION.md)
+- 기말 발표 대본과 시연 영상: [docs/final-presentation.md](docs/final-presentation.md)
 - 작업 정책 [AGENTS.md](AGENTS.md) · 스킬 [prd-check](.agents/skills/prd-check/SKILL.md), [check-my-feature](.agents/skills/check-my-feature/SKILL.md), [verify-request](.agents/skills/verify-request/SKILL.md)
 
 ## 진행 상황
