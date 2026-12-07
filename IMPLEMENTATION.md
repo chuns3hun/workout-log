@@ -2,7 +2,7 @@
 
 `docs/PRD.md`에는 만들 기능을, 이 문서에는 실제로 만든 것과 확인 결과를 적는다.
 
-- 마지막 확인: 2026-12-05 (F1·F2 첫 화면 개편, 테스트·화면 확인 완료), 2026-12-01 (F2 테스트 추가), 2026-11-30 (F2), 2026-11-23 (F1~F6)
+- 마지막 확인: 2026-12-07 (하단 `NavigationBar` 3개 탭 `홈`·`기록`·`목표 설정` 분리, `flutter analyze` 및 `flutter test` 23개 통과), 2026-12-05 (F1·F2 첫 화면 개편, 테스트·화면 확인 완료), 2026-12-01 (F2 테스트 추가), 2026-11-30 (F2), 2026-11-23 (F1~F6)
 - 환경: Flutter 3.47.4, Dart 3.13.3, Windows 11
 - 장치: Android 에뮬레이터 Medium Phone(Android 17, API 37), Chrome(웹)
 - 기준 커밋: 063057d (F6 기기 저장)
@@ -11,11 +11,11 @@
 
 | 요구 ID | 내용 | 상태 | 관련 코드 | 확인 근거 | 남은 일 |
 | --- | --- | --- | --- | --- | --- |
-| F1 | 부위별 남은 세트, 이번 주 합계 | 확인 완료 | `lib/main.dart` `_buildTotalRemaining`, `_buildPartProgress`, `remainingSets`, `totalRemainingSets`, `startOfWeek` | 합계 숫자 48pt 확대 및 부위별 카드 1줄 컴팩트화 반영(2026-12-05). `flutter test` 22개 통과 및 Chrome 5001(393×852)에서 `기록` 버튼까지 스크롤 없이 한 화면에 표시됨을 확인 | 없음 |
-| F2 | 세트 기록(무게·횟수) | 확인 완료 | `lib/main.dart` `_saveSet`, `_recordMessage`, 세트 기록 칸 | 처음에는 하단 `SnackBar`(floating, 2초)로 구현했으나 `flutter test` 실행 중 연속 기록 시 `기록` 버튼을 가려 두 번째 탭이 막히는 문제("another widget is obscuring it")가 발견되어, `기록` 버튼 바로 위 한 줄 인라인 텍스트(`_recordMessage`)로 변경하고 AC11 테스트를 수정함(2026-12-05). `flutter test` 22개 통과 및 Chrome 5001(393×852)에서 기록 후 버튼 위 인라인 안내(버튼 가림 없음)와 목표 달성 시 `"팔 1세트 기록 · 목표 달성"` 표시 확인 | 없음 |
-| F3 | 종목 추가 | 확인 완료 | `lib/main.dart` `AddExerciseScreen` | F3-1~3 위젯 테스트 통과, 11/18 Chrome 직접 확인 | "벤치프레스"와 "벤치 프레스"는 다른 종목으로 들어감. 써 보며 판단 |
-| F4 | 직전 기록 표시 | 확인 완료 | `lib/main.dart` 직전 기록 문구 | AC7~AC9 위젯 테스트 통과, 11/18 Chrome 직접 확인 | 없음 |
-| F5 | 주간 목표 설정 | 확인 완료 | `lib/main.dart` `GoalSettingScreen` | F5-1~3 위젯 테스트 통과, 11/16 에뮬레이터 직접 확인 | 없음 |
+| F1 | 부위별 남은 세트, 이번 주 합계 | 확인 완료 | `lib/main.dart`, `lib/screens/home_tab.dart` `HomeTab`, `remainingSets`, `totalRemainingSets`, `startOfWeek` | 합계 숫자 48pt 확대 및 부위별 카드 1줄 컴팩트화 반영(2026-12-05). 2026-12-07 `홈` 탭 분리 후 `flutter test` 23개 통과 확인 | 없음 |
+| F2 | 세트 기록(무게·횟수) | 확인 완료 | `lib/main.dart`, `lib/screens/record_tab.dart` `RecordTab`, `_saveSet`, `_recordMessage` | `기록` 버튼 바로 위 한 줄 인라인 텍스트(`_recordMessage`) 적용(2026-12-05). 2026-12-07 `기록` 탭 분리 및 `IndexedStack` 상태 공유 반영 후 `flutter test` 23개 통과(교차 탭 갱신 테스트 포함) 확인 | 없음 |
+| F3 | 종목 추가 | 확인 완료 | `lib/main.dart` `AddExerciseScreen`, `lib/screens/record_tab.dart` | F3-1~3 위젯 테스트 통과(2026-12-07 `기록` 탭 기준 재확인), 11/18 Chrome 직접 확인 | "벤치프레스"와 "벤치 프레스"는 다른 종목으로 들어감. 써 보며 판단 |
+| F4 | 직전 기록 표시 | 확인 완료 | `lib/main.dart`, `lib/screens/record_tab.dart` 직전 기록 문구 | AC7~AC9 위젯 테스트 통과(2026-12-07 `기록` 탭 기준 재확인), 11/18 Chrome 직접 확인 | 없음 |
+| F5 | 주간 목표 설정 | 확인 완료 | `lib/main.dart`, `lib/screens/goal_setting_tab.dart` `GoalSettingTab` | 상단 설정 아이콘 대신 `목표 설정` 탭으로 연결(2026-12-07). F5-1~3 위젯 테스트 통과, 11/16 에뮬레이터 직접 확인 | 없음 |
 | F6 | 기기 저장(앱을 껐다 켜도 종목·목표·기록 유지) | 확인 완료 | `lib/main.dart` `WorkoutStorage`, `_WeeklyGoalScreenState` | F6-1~5 위젯 테스트 통과 (2026-11-23, Windows). 2026-11-23 Chrome 직접 확인: F6-1(첫 실행 빈 상태 48세트), F6-2(세트 기록·남은 세트·직전 기록 유지), F6-4(종목 추가 유지), F6-3(목표 변경 유지), 새로고침 및 터미널 재실행 유지 확인. F6-5는 테스트로만 확인(화면 미확인). Android는 미실행 | Android 환경에서 직접 실행 확인 |
 
 AC5(목표가 하나도 없을 때 안내)는 지금 구조에서 생길 수 없는 상태라 PRD에서 범위를 뺐다. 이유는 `docs/PRD.md` 완료 기준 아래에 있다.
@@ -24,6 +24,8 @@ AC5(목표가 하나도 없을 때 안내)는 지금 구조에서 생길 수 없
 
 | 명령·행동 | 실제 결과 | 날짜·장치 |
 | --- | --- | --- |
+| flutter analyze | No issues found! | 2026-12-07, Windows |
+| flutter test | 23개 모두 통과 (`홈`·`기록`·`목표 설정` 3탭 전환 및 교차 탭 갱신 포함) | 2026-12-07, Windows |
 | dart format | 포맷팅 완료 (lib/main.dart, test/widget_test.dart) | 2026-11-23, Windows |
 | flutter analyze | No issues found | 2026-12-05, Windows |
 | flutter test | 22개 모두 통과 | 2026-12-05, Windows |

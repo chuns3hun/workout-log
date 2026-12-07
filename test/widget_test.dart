@@ -6,13 +6,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:workout_log/main.dart';
 
-// 종목을 고르고 무게·횟수를 입력한 뒤 기록 버튼을 누른다.
+// 하단 내비게이션 바에서 지정한 탭으로 이동한다.
+Future<void> tapTab(WidgetTester tester, String label) async {
+  await tester.tap(
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+  );
+  await tester.pumpAndSettle();
+}
+
+// 기록 탭으로 이동해 종목을 고르고 무게·횟수를 입력한 뒤 기록 버튼을 누른다.
 Future<void> recordSet(
   WidgetTester tester, {
   required String exercise,
   required String weight,
   required String reps,
 }) async {
+  await tapTab(tester, '기록');
+
   final chip = find.widgetWithText(ChoiceChip, exercise);
   await tester.ensureVisible(chip);
   await tester.tap(chip);
@@ -51,6 +61,7 @@ void main() {
     await tester.pumpWidget(const WorkoutLogApp());
 
     await recordSet(tester, exercise: '덤벨 프레스 (가슴)', weight: '24', reps: '10');
+    await tapTab(tester, '홈');
 
     expect(find.text('9 / 12세트'), findsOneWidget);
     expect(find.text('3세트 남음'), findsOneWidget);
@@ -68,6 +79,7 @@ void main() {
       );
 
       expect(find.text('횟수를 올바르게 입력하세요'), findsOneWidget);
+      await tapTab(tester, '홈');
       expect(find.text('4세트 남음'), findsOneWidget);
     }
   });
@@ -89,6 +101,7 @@ void main() {
 
   testWidgets('AC7 기록이 있는 종목을 고르면 직전 기록이 보임', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     final chip = find.widgetWithText(ChoiceChip, '벤치프레스 (가슴)');
     await tester.ensureVisible(chip);
@@ -100,6 +113,7 @@ void main() {
 
   testWidgets('AC8 기록이 없는 종목은 직전 기록 없음', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     final chip = find.widgetWithText(ChoiceChip, '덤벨 프레스 (가슴)');
     await tester.ensureVisible(chip);
@@ -130,16 +144,15 @@ void main() {
     expect(find.textContaining('-'), findsNothing);
   });
 
-  testWidgets('F5 목표를 변경하면 첫 화면의 남은 세트가 바로 다시 계산됨', (tester) async {
+  testWidgets('F5 목표를 변경하면 홈 탭의 남은 세트가 바로 다시 계산됨', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
 
     // 초기 상태: 가슴 8/12세트, 4세트 남음
     expect(find.text('8 / 12세트'), findsOneWidget);
     expect(find.text('4세트 남음'), findsOneWidget);
 
-    // 목표 설정 화면 열기
-    await tester.tap(find.byTooltip('목표 설정'));
-    await tester.pumpAndSettle();
+    // 목표 설정 탭 열기
+    await tapTab(tester, '목표 설정');
 
     expect(find.text('주간 목표 설정'), findsOneWidget);
 
@@ -155,8 +168,8 @@ void main() {
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
 
-    // 첫 화면으로 돌아오고 남은 세트가 즉시 다시 계산됨 (10 - 8 = 2)
-    expect(find.text('주간 목표 설정'), findsNothing);
+    // 홈 탭으로 돌아오고 남은 세트가 즉시 다시 계산됨 (10 - 8 = 2)
+    await tapTab(tester, '홈');
     expect(find.text('8 / 10세트'), findsOneWidget);
     expect(find.text('2세트 남음'), findsOneWidget);
   });
@@ -166,8 +179,7 @@ void main() {
   ) async {
     await tester.pumpWidget(const WorkoutLogApp());
 
-    await tester.tap(find.byTooltip('목표 설정'));
-    await tester.pumpAndSettle();
+    await tapTab(tester, '목표 설정');
 
     final chestInput = find.byKey(const ValueKey('goal_input_가슴'));
     final saveButton = find.widgetWithText(ElevatedButton, '저장');
@@ -187,29 +199,25 @@ void main() {
     }
   });
 
-  testWidgets('F5 저장하지 않고 뒤로 가기로 나오면 기존 목표 유지', (tester) async {
+  testWidgets('F5 저장하지 않고 홈 탭으로 이동하면 기존 목표 유지', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
 
     // 초기 상태 확인
     expect(find.text('8 / 12세트'), findsOneWidget);
     expect(find.text('4세트 남음'), findsOneWidget);
 
-    // 목표 설정 진입 후 가슴 목표를 15로 수정
-    await tester.tap(find.byTooltip('목표 설정'));
-    await tester.pumpAndSettle();
+    // 목표 설정 탭 진입 후 가슴 목표를 15로 수정
+    await tapTab(tester, '목표 설정');
 
     final chestInput = find.byKey(const ValueKey('goal_input_가슴'));
     await tester.ensureVisible(chestInput);
     await tester.enterText(chestInput, '15');
     await tester.pump();
 
-    // 저장하지 않고 뒤로 가기(BackButton) 탭
-    final backButton = find.byType(BackButton);
-    await tester.ensureVisible(backButton);
-    await tester.tap(backButton);
-    await tester.pumpAndSettle();
+    // 저장하지 않고 홈 탭으로 이동
+    await tapTab(tester, '홈');
 
-    // 첫 화면에서 기존 목표(12)와 남은 세트(4)가 그대로 유지됨
+    // 홈 화면에서 기존 목표(12)와 남은 세트(4)가 그대로 유지됨
     expect(find.text('주간 목표 설정'), findsNothing);
     expect(find.text('8 / 12세트'), findsOneWidget);
     expect(find.text('4세트 남음'), findsOneWidget);
@@ -223,12 +231,14 @@ void main() {
     expect(find.text('31세트'), findsOneWidget);
 
     await recordSet(tester, exercise: '덤벨 프레스 (가슴)', weight: '24', reps: '10');
+    await tapTab(tester, '홈');
 
     expect(find.text('30세트'), findsOneWidget);
   });
 
-  testWidgets('F3 새 종목을 추가하면 첫 화면 칩에 나타나고 골라서 세트를 기록할 수 있음', (tester) async {
+  testWidgets('F3 새 종목을 추가하면 기록 탭 칩에 나타나고 골라서 세트를 기록할 수 있음', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     // 종목 추가 화면 열기
     final addExerciseBtn = find.widgetWithText(TextButton, '종목 추가');
@@ -263,15 +273,18 @@ void main() {
       reps: '10',
     );
 
-    // 가슴 세트가 8 -> 9로 증가, 3세트 남음
-    expect(find.text('9 / 12세트'), findsOneWidget);
-    expect(find.text('3세트 남음'), findsOneWidget);
     // 직전 기록 표시 확인
     expect(find.text('직전 기록: 50kg × 10회'), findsOneWidget);
+
+    // 홈 탭에서 가슴 세트가 8 -> 9로 증가, 3세트 남음 확인
+    await tapTab(tester, '홈');
+    expect(find.text('9 / 12세트'), findsOneWidget);
+    expect(find.text('3세트 남음'), findsOneWidget);
   });
 
   testWidgets('F3 이름이 비어 있거나 이미 있는 이름이면 추가되지 않고 안내 표시', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     final addExerciseBtn = find.widgetWithText(TextButton, '종목 추가');
     await tester.ensureVisible(addExerciseBtn);
@@ -312,6 +325,7 @@ void main() {
 
   testWidgets('F3 종목 추가 화면에서 저장하지 않고 뒤로 가기로 나오면 추가되지 않음', (tester) async {
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     final addExerciseBtn = find.widgetWithText(TextButton, '종목 추가');
     await tester.ensureVisible(addExerciseBtn);
@@ -368,6 +382,7 @@ void main() {
     expect(find.text('0 / 12세트'), findsNWidgets(2));
 
     await recordSet(tester, exercise: '벤치프레스 (가슴)', weight: '60', reps: '10');
+    await tapTab(tester, '홈');
     expect(find.text('1 / 12세트'), findsOneWidget);
     expect(find.text('11세트 남음'), findsOneWidget);
 
@@ -377,6 +392,7 @@ void main() {
     expect(find.text('1 / 12세트'), findsOneWidget);
     expect(find.text('11세트 남음'), findsOneWidget);
 
+    await tapTab(tester, '기록');
     final chip = find.widgetWithText(ChoiceChip, '벤치프레스 (가슴)');
     await tester.ensureVisible(chip);
     await tester.tap(chip);
@@ -390,8 +406,7 @@ void main() {
 
     await tester.pumpWidget(const WorkoutLogApp());
 
-    await tester.tap(find.byTooltip('목표 설정'));
-    await tester.pumpAndSettle();
+    await tapTab(tester, '목표 설정');
 
     final chestInput = find.byKey(const ValueKey('goal_input_가슴'));
     await tester.ensureVisible(chestInput);
@@ -403,6 +418,7 @@ void main() {
     await tester.tap(saveButton);
     await tester.pumpAndSettle();
 
+    await tapTab(tester, '홈');
     expect(find.text('0 / 15세트'), findsOneWidget);
 
     await tester.pumpWidget(Container());
@@ -417,6 +433,7 @@ void main() {
     await WorkoutStorage.init();
 
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     final addExerciseBtn = find.widgetWithText(TextButton, '종목 추가');
     await tester.ensureVisible(addExerciseBtn);
@@ -437,6 +454,7 @@ void main() {
 
     await tester.pumpWidget(Container());
     await tester.pumpWidget(const WorkoutLogApp());
+    await tapTab(tester, '기록');
 
     expect(find.widgetWithText(ChoiceChip, '딥스 (가슴)'), findsOneWidget);
   });
@@ -452,6 +470,7 @@ void main() {
     await tester.pumpWidget(const WorkoutLogApp());
 
     expect(find.text('0 / 12세트'), findsNWidgets(2));
+    await tapTab(tester, '기록');
     expect(find.text('벤치프레스 (가슴)'), findsOneWidget);
   });
 
@@ -472,5 +491,23 @@ void main() {
 
     // 검증 2
     expect(find.text('하체 1세트 기록 · 목표 달성'), findsOneWidget);
+  });
+
+  testWidgets('기록 탭에서 덤벨 프레스 (가슴) 세트를 기록하고 홈 탭으로 전환하면 가슴 카드가 갱신됨', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const WorkoutLogApp());
+
+    // 준비: 초기 홈 탭에서 가슴 8/12세트, 4세트 남음
+    expect(find.text('8 / 12세트'), findsOneWidget);
+    expect(find.text('4세트 남음'), findsOneWidget);
+
+    // 실행: 기록 탭에서 덤벨 프레스 (가슴) 1세트 기록 후 홈 탭으로 전환
+    await recordSet(tester, exercise: '덤벨 프레스 (가슴)', weight: '24', reps: '10');
+    await tapTab(tester, '홈');
+
+    // 검증: 가슴 카드 완료 1 증가, 남은 세트 1 감소
+    expect(find.text('9 / 12세트'), findsOneWidget);
+    expect(find.text('3세트 남음'), findsOneWidget);
   });
 }
