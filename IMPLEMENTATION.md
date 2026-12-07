@@ -2,7 +2,7 @@
 
 `docs/PRD.md`에는 만들 기능을, 이 문서에는 실제로 만든 것과 확인 결과를 적는다.
 
-- 마지막 확인: 2026-12-07 (하단 `NavigationBar` 3개 탭 `홈`·`기록`·`목표 설정` 분리, `flutter analyze` 및 `flutter test` 23개 통과), 2026-12-05 (F1·F2 첫 화면 개편, 테스트·화면 확인 완료), 2026-12-01 (F2 테스트 추가), 2026-11-30 (F2), 2026-11-23 (F1~F6)
+- 마지막 확인: 2026-12-07 (다크 테마 리스타일·`홈` 탭 원형 진행률 링 추가 및 `flutter test` 24개 통과, 3탭 `NavigationBar` 분리), 2026-12-05 (F1·F2 첫 화면 개편, 테스트·화면 확인 완료), 2026-12-01 (F2 테스트 추가), 2026-11-30 (F2), 2026-11-23 (F1~F6)
 - 환경: Flutter 3.47.4, Dart 3.13.3, Windows 11
 - 장치: Android 에뮬레이터 Medium Phone(Android 17, API 37), Chrome(웹)
 - 기준 커밋: 063057d (F6 기기 저장)
@@ -11,7 +11,7 @@
 
 | 요구 ID | 내용 | 상태 | 관련 코드 | 확인 근거 | 남은 일 |
 | --- | --- | --- | --- | --- | --- |
-| F1 | 부위별 남은 세트, 이번 주 합계 | 확인 완료 | `lib/main.dart`, `lib/screens/home_tab.dart` `HomeTab`, `remainingSets`, `totalRemainingSets`, `startOfWeek` | 합계 숫자 48pt 확대 및 부위별 카드 1줄 컴팩트화 반영(2026-12-05). 2026-12-07 `홈` 탭 분리 후 `flutter test` 23개 통과 확인 | 없음 |
+| F1 | 부위별 남은 세트, 이번 주 합계 | 확인 완료 | `lib/main.dart`, `lib/screens/home_tab.dart` `HomeTab`, `remainingSets`, `totalRemainingSets`, `totalGoalSets`, `startOfWeek` | 합계 숫자 48pt 확대 및 부위별 카드 1줄 컴팩트화 반영(2026-12-05). 2026-12-07 `홈` 탭 분리·다크 테마 리스타일·원형 진행률 링(`(목표 합 - 남은 세트 합) / 목표 합`, 0~100%) 추가 후 `flutter test` 24개 통과 확인 | 없음 |
 | F2 | 세트 기록(무게·횟수) | 확인 완료 | `lib/main.dart`, `lib/screens/record_tab.dart` `RecordTab`, `_saveSet`, `_recordMessage` | `기록` 버튼 바로 위 한 줄 인라인 텍스트(`_recordMessage`) 적용(2026-12-05). 2026-12-07 `기록` 탭 분리 및 `IndexedStack` 상태 공유 반영 후 `flutter test` 23개 통과(교차 탭 갱신 테스트 포함) 확인 | 없음 |
 | F3 | 종목 추가 | 확인 완료 | `lib/main.dart` `AddExerciseScreen`, `lib/screens/record_tab.dart` | F3-1~3 위젯 테스트 통과(2026-12-07 `기록` 탭 기준 재확인), 11/18 Chrome 직접 확인 | "벤치프레스"와 "벤치 프레스"는 다른 종목으로 들어감. 써 보며 판단 |
 | F4 | 직전 기록 표시 | 확인 완료 | `lib/main.dart`, `lib/screens/record_tab.dart` 직전 기록 문구 | AC7~AC9 위젯 테스트 통과(2026-12-07 `기록` 탭 기준 재확인), 11/18 Chrome 직접 확인 | 없음 |
@@ -25,8 +25,8 @@ AC5(목표가 하나도 없을 때 안내)는 지금 구조에서 생길 수 없
 | 명령·행동 | 실제 결과 | 날짜·장치 |
 | --- | --- | --- |
 | flutter analyze | No issues found! | 2026-12-07, Windows |
-| flutter test | 23개 모두 통과 (`홈`·`기록`·`목표 설정` 3탭 전환 및 교차 탭 갱신 포함) | 2026-12-07, Windows |
-| dart format | 포맷팅 완료 (lib/main.dart, test/widget_test.dart) | 2026-11-23, Windows |
+| flutter test | 24개 모두 통과 (다크 테마·원형 진행률 링 테스트 포함) | 2026-12-07, Windows |
+| dart format | 포맷팅 완료 (`lib/`, `test/` 5개 파일) | 2026-12-07, Windows |
 | flutter analyze | No issues found | 2026-12-05, Windows |
 | flutter test | 22개 모두 통과 | 2026-12-05, Windows |
 | 직접 실행 (F1·F2 첫 화면 개편) | 393×852에서 스크롤 없이 `기록` 버튼까지 한 화면 표시, 기록 후 버튼 위 인라인 안내 표시(가림 없음), 목표 달성 시 `"팔 1세트 기록 · 목표 달성"` 표시 확인 | 2026-12-05, Chrome 5001 |

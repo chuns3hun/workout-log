@@ -510,4 +510,60 @@ void main() {
     expect(find.text('9 / 12세트'), findsOneWidget);
     expect(find.text('3세트 남음'), findsOneWidget);
   });
+
+  testWidgets('진행률 링은 0%에서 시작하고 부위 목표 초과분은 제외하며 100%를 넘지 않음', (tester) async {
+    // 1) 기록이 없으면 0%
+    SharedPreferences.setMockInitialValues({});
+    await WorkoutStorage.init();
+    await tester.pumpWidget(const WorkoutLogApp());
+
+    expect(find.text('이번 주 진행률'), findsOneWidget);
+    expect(find.text('0%'), findsOneWidget);
+
+    // 2) 팔(목표 6)만 20세트 기록해도 팔 목표(6)만큼만 반영: (48 - 42) / 48 = 12.5% -> 13%
+    final now = DateTime.now();
+    final armOverflow = [
+      for (var i = 0; i < 20; i++)
+        SetRecord(exercise: exercises[7], weight: 15, reps: 12, date: now),
+    ];
+    SharedPreferences.setMockInitialValues({
+      WorkoutStorage.recordsKey: jsonEncode(
+        armOverflow.map((r) => r.toJson()).toList(),
+      ),
+    });
+    await WorkoutStorage.init();
+    await tester.pumpWidget(Container());
+    await tester.pumpWidget(const WorkoutLogApp());
+
+    expect(find.text('13%'), findsOneWidget);
+    expect(find.text('42%'), findsNothing);
+
+    // 3) 모든 부위가 목표 이상을 채워도 100%를 넘지 않음
+    final allOver = [
+      for (var i = 0; i < 15; i++)
+        SetRecord(exercise: exercises[0], weight: 60, reps: 10, date: now),
+      for (var i = 0; i < 15; i++)
+        SetRecord(exercise: exercises[2], weight: 50, reps: 10, date: now),
+      for (var i = 0; i < 12; i++)
+        SetRecord(exercise: exercises[4], weight: 80, reps: 8, date: now),
+      for (var i = 0; i < 12; i++)
+        SetRecord(exercise: exercises[6], weight: 30, reps: 10, date: now),
+      for (var i = 0; i < 10; i++)
+        SetRecord(exercise: exercises[7], weight: 15, reps: 12, date: now),
+    ];
+    SharedPreferences.setMockInitialValues({
+      WorkoutStorage.recordsKey: jsonEncode(
+        allOver.map((r) => r.toJson()).toList(),
+      ),
+    });
+    await WorkoutStorage.init();
+    await tester.pumpWidget(Container());
+    await tester.pumpWidget(const WorkoutLogApp());
+
+    expect(find.text('100%'), findsOneWidget);
+    final ring = tester.widget<CircularProgressIndicator>(
+      find.byType(CircularProgressIndicator),
+    );
+    expect(ring.value, 1.0);
+  });
 }

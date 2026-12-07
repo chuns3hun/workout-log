@@ -191,26 +191,86 @@ class WorkoutLogApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const colorScheme = ColorScheme.light(
-      primary: Color(0xFF1976D2),
+    const colorScheme = ColorScheme.dark(
+      primary: Color(0xFF3B82F6),
       onPrimary: Colors.white,
-      primaryContainer: Color(0xFFE3F2FD),
-      onPrimaryContainer: Color(0xFF0D47A1),
-      tertiary: Color(0xFF2E7D32),
+      primaryContainer: Color(0xFF1E3A5F),
+      onPrimaryContainer: Color(0xFFDBEAFE),
+      tertiary: Color(0xFF22C55E),
       onTertiary: Colors.white,
-      surface: Colors.white,
-      onSurface: Color(0xFF1E293B),
-      surfaceContainerHighest: Color(0xFFF1F5F9),
-      onSurfaceVariant: Color(0xFF64748B),
-      outlineVariant: Color(0xFFCBD5E1),
+      surface: Color(0xFF0E1116),
+      onSurface: Colors.white,
+      surfaceContainerHighest: Color(0xFF1A1F27),
+      onSurfaceVariant: Color(0xFF94A3B8),
+      outlineVariant: Color(0xFF2B3240),
     );
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
+        brightness: Brightness.dark,
         colorScheme: colorScheme,
         scaffoldBackgroundColor: colorScheme.surface,
+        appBarTheme: AppBarTheme(
+          backgroundColor: colorScheme.surfaceContainerHighest,
+          foregroundColor: colorScheme.onSurface,
+          elevation: 0,
+          centerTitle: true,
+        ),
+        navigationBarTheme: NavigationBarThemeData(
+          backgroundColor: colorScheme.surfaceContainerHighest,
+          indicatorColor: colorScheme.primary.withValues(alpha: 0.22),
+          iconTheme: WidgetStateProperty.resolveWith((states) {
+            final selected = states.contains(WidgetState.selected);
+            return IconThemeData(
+              color: selected
+                  ? colorScheme.primary
+                  : colorScheme.onSurfaceVariant,
+            );
+          }),
+          labelTextStyle: WidgetStateProperty.resolveWith((states) {
+            final selected = states.contains(WidgetState.selected);
+            return TextStyle(
+              fontSize: 12,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+              color: selected
+                  ? colorScheme.onSurface
+                  : colorScheme.onSurfaceVariant,
+            );
+          }),
+        ),
+        inputDecorationTheme: InputDecorationTheme(
+          filled: true,
+          fillColor: const Color(0xFF13171F),
+          labelStyle: TextStyle(color: colorScheme.onSurfaceVariant),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: colorScheme.outlineVariant),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: colorScheme.outlineVariant),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide(color: colorScheme.primary, width: 1.5),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: colorScheme.primary,
+            foregroundColor: colorScheme.onPrimary,
+            minimumSize: const Size.fromHeight(48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            textStyle: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
       ),
       home: const WeeklyGoalScreen(),
     );
@@ -281,6 +341,10 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
   // 부위별 남은 세트를 더한 값. 목표를 넘긴 부위는 0으로 세서 다른 부위 남은 세트를 깎지 않는다.
   int totalRemainingSets() {
     return parts.fold(0, (sum, part) => sum + remainingSets(part));
+  }
+
+  int totalGoalSets() {
+    return parts.fold(0, (sum, part) => sum + (_goals[part] ?? 0));
   }
 
   // 직전 기록도 따로 저장하지 않고, 그 종목의 가장 마지막 기록을 찾는다.
@@ -380,9 +444,6 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: colorScheme.primary,
-        foregroundColor: colorScheme.onPrimary,
-        centerTitle: true,
         leading: Icon(icons[_currentTabIndex]),
         title: Text(titles[_currentTabIndex]),
       ),
@@ -395,6 +456,7 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
             doneSets: doneSets,
             remainingSets: remainingSets,
             totalRemainingSets: totalRemainingSets(),
+            totalGoalSets: totalGoalSets(),
           ),
           RecordTab(
             exerciseChips: [
@@ -461,7 +523,7 @@ class _WeeklyGoalScreenState extends State<WeeklyGoalScreen> {
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       visualDensity: VisualDensity.compact,
       selectedColor: colorScheme.primary,
-      backgroundColor: colorScheme.surface,
+      backgroundColor: colorScheme.surfaceContainerHighest,
       side: BorderSide(
         color: isSelected ? colorScheme.primary : colorScheme.outlineVariant,
       ),

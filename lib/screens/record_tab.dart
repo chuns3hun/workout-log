@@ -33,92 +33,99 @@ class RecordTab extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                '세트 기록',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-              ),
-              TextButton.icon(
-                onPressed: onAddExercise,
-                style: TextButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: colorScheme.outlineVariant),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  '세트 기록',
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    color: colorScheme.onSurface,
+                  ),
                 ),
-                icon: const Icon(Icons.add, size: 18),
-                label: const Text('종목 추가'),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Wrap(spacing: 6, runSpacing: 6, children: exerciseChips),
-          if (hasSelectedExercise)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(lastRecordText, style: const TextStyle(fontSize: 13)),
+                TextButton.icon(
+                  onPressed: onAddExercise,
+                  style: TextButton.styleFrom(
+                    visualDensity: VisualDensity.compact,
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
+                  icon: const Icon(Icons.add, size: 18),
+                  label: const Text('종목 추가'),
+                ),
+              ],
             ),
-          if (exerciseError != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                exerciseError!,
-                style: TextStyle(color: colorScheme.error, fontSize: 12),
-              ),
-            ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              _buildSetInputField(
-                controller: weightController,
-                label: '무게 (kg)',
-                errorText: weightError,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, runSpacing: 8, children: exerciseChips),
+            if (hasSelectedExercise)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Text(
+                  lastRecordText,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
                 ),
               ),
-              const SizedBox(width: 10),
-              _buildSetInputField(
-                controller: repsController,
-                label: '횟수',
-                errorText: repsError,
-                keyboardType: TextInputType.number,
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          if (recordMessage != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                recordMessage!,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.primary,
+            if (exerciseError != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  exerciseError!,
+                  style: TextStyle(color: colorScheme.error, fontSize: 12),
                 ),
               ),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                _buildSetInputField(
+                  controller: weightController,
+                  label: '무게 (kg)',
+                  errorText: weightError,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                _buildSetInputField(
+                  controller: repsController,
+                  label: '횟수',
+                  errorText: repsError,
+                  keyboardType: TextInputType.number,
+                ),
+              ],
             ),
-          ElevatedButton(
-            onPressed: onSaveSet,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: colorScheme.primary,
-              foregroundColor: colorScheme.onPrimary,
-              minimumSize: const Size.fromHeight(44),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(10),
+            const SizedBox(height: 14),
+            if (recordMessage != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  recordMessage!,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.primary,
+                  ),
+                ),
               ),
-            ),
-            child: const Text('기록'),
-          ),
-        ],
+            ElevatedButton(onPressed: onSaveSet, child: const Text('기록')),
+          ],
+        ),
       ),
     );
   }
@@ -139,7 +146,7 @@ class RecordTab extends StatelessWidget {
           isDense: true,
           contentPadding: const EdgeInsets.symmetric(
             horizontal: 12,
-            vertical: 10,
+            vertical: 12,
           ),
         ),
       ),

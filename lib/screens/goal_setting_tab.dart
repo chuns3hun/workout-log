@@ -82,32 +82,45 @@ class _GoalSettingTabState extends State<GoalSettingTab> {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          const Text(
-            '부위별 주간 목표 세트 수를 설정합니다 (1~50세트).',
-            style: TextStyle(fontSize: 12, color: Colors.grey),
-          ),
-          const SizedBox(height: 16),
-          for (final part in widget.parts) ...[
-            TextField(
-              key: ValueKey('goal_input_$part'),
-              controller: _controllers[part],
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: '$part 목표 세트 수',
-                errorText: _errors[part],
-                suffixText: '세트',
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: colorScheme.outlineVariant),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '부위별 주간 목표 세트 수를 설정합니다 (1~50세트).',
+              style: TextStyle(
+                fontSize: 13,
+                color: colorScheme.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 16),
+            for (final part in widget.parts) ...[
+              TextField(
+                key: ValueKey('goal_input_$part'),
+                controller: _controllers[part],
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  labelText: '$part 목표 세트 수',
+                  errorText: _errors[part],
+                  suffixText: '세트',
+                ),
+              ),
+              const SizedBox(height: 12),
+            ],
+            const SizedBox(height: 8),
+            ElevatedButton(onPressed: _saveGoals, child: const Text('저장')),
           ],
-          const SizedBox(height: 16),
-          ElevatedButton(onPressed: _saveGoals, child: const Text('저장')),
-        ],
+        ),
       ),
     );
   }
